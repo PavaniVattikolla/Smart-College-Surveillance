@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smart-college-surveillance
+    env: python
+    buildCommand: "pip install -r backend/requirements.txt && cd frontend && npm install && npm run build && cd .. && python scripts/generate_sample_video.py && python scripts/seed_database.py"
+    startCommand: "python run_production.py"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./surveillance.db
